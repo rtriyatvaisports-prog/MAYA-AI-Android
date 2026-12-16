@@ -1,0 +1,30 @@
+MAYA AI — ফোন থেকে বিনামূল্যে APK build করার নির্দেশনা
+
+গুরুত্বপূর্ণ:
+- এই ZIP-এ Android Studio project ও GitHub Actions cloud-build workflow আছে।
+- GitHub build সফল হলে APK artifact হিসেবে ডাউনলোড করা যাবে।
+- এই starter এখনো পূর্ণাঙ্গ AI assistant নয়। এতে local knowledge notebook ও basic prototype আছে।
+- GitHub account এবং ইন্টারনেট লাগবে। GitHub-এর free plan-এর সীমার মধ্যে build চালানো যায়; quota/নীতিমালা পরিবর্তিত হতে পারে।
+- Repository Private রাখুন, কারণ source code প্রকাশ করতে না চাইলে public করবেন না।
+
+ধাপ:
+1) GitHub account না থাকলে github.com-এ বিনামূল্যে account খুলুন।
+2) নতুন repository তৈরি করুন। নাম দিন MAYA-AI-Android এবং Private নির্বাচন করুন।
+3) এই ZIP ফোনে Extract করুন।
+4) GitHub-এর repository page-এ Add file > Upload files চাপুন।
+5) Extract করা project-এর সব ফাইল ও folder upload করুন। বিশেষভাবে .github/workflows/android-apk.yml ফাইলটি অবশ্যই থাকতে হবে। Android-এর file picker-এ hidden .github folder দেখা না গেলে GitHub-এ Add file > Create new file দিয়ে এই path তৈরি করুন:
+   .github/workflows/android-apk.yml
+   এবং ZIP-এর workflow ফাইলের সম্পূর্ণ লেখা paste করুন।
+6) Commit changes করুন।
+7) Repository-তে Actions tab খুলুন। “Build MAYA AI APK” workflow চলবে।
+8) Build সফল হলে workflow run খুলে নিচে Artifacts থেকে MAYA-AI-debug-APK ডাউনলোড করুন।
+9) ZIP artifact extract করে app-debug.apk চাপুন। Android চাইলে এই source থেকে install করার অনুমতি দিন।
+
+সমস্যা হলে:
+- Actions run-এর error log-এর screenshot পাঠান।
+- কোনো error এলে সেটি দেখে project ঠিক করতে হবে।
+
+নিরাপত্তা:
+- GitHub repository Private রাখুন।
+- কোনো API key, password বা ব্যক্তিগত তথ্য source code-এ যোগ করবেন না।
+- APK-টি debug build; প্রকাশযোগ্য signed release APK নয়।
